@@ -12,8 +12,11 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import io.swagger.v3.oas.annotations.tags.Tag;
+
 @RestController
 @RequestMapping("/api/combo")
+@Tag(name = "Combo", description = "C01…C03 — kết hợp Kafka + Redis trong tình huống thực tế")
 public class ComboController {
 
     private final C01IdempotentConsumerCase c01;

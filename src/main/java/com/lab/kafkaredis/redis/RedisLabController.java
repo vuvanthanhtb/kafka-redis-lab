@@ -19,9 +19,12 @@ import org.springframework.web.bind.annotation.RestController;
 import com.lab.kafkaredis.common.Trace;
 import com.lab.kafkaredis.redis.session.UserSession;
 
+import io.swagger.v3.oas.annotations.tags.Tag;
+
 /** REST để chạy từng case Redis. Các "demo" trả về Trace: lệnh Redis tương đương + kết quả từng bước. */
 @RestController
 @RequestMapping("/api/redis")
+@Tag(name = "Redis", description = "R01…R20 — các tình huống Redis")
 public class RedisLabController {
 
     private final R01StringsCase r01;

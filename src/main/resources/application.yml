@@ -58,6 +58,13 @@ management:
       exposure:
         include: health,info,metrics,caches
 
+# ───────────────────────────── SWAGGER ─────────────────────────────
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    operationsSorter: method
+    tagsSorter: alpha
+
 logging:
   level:
     com.lab.kafkaredis: INFO

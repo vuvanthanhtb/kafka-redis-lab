@@ -17,9 +17,12 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import io.swagger.v3.oas.annotations.tags.Tag;
+
 /** REST để kích hoạt từng case Kafka. Kết quả phía consumer xem ở /api/logs?channel=kafka.kXX */
 @RestController
 @RequestMapping("/api/kafka")
+@Tag(name = "Kafka", description = "K01…K18 — các tình huống Kafka")
 public class KafkaLabController {
 
     private final K01BasicCase k01;

@@ -15,6 +15,7 @@ mvn test                              # integration test bằng Testcontainers (
 - Xem kết quả: `GET /api/logs?channel=kafka.k08`. Kênh là tiền tố, ví dụ `kafka`, `redis.r14`, `combo`. Xoá log: `DELETE /api/logs`.
 - Dọn toàn bộ key của lab: `DELETE /api/redis/r20/keys?pattern=lab:*`.
 - Mọi request mẫu nằm trong [`requests.http`](requests.http), mở được bằng IntelliJ hoặc VS Code REST Client.
+- **Swagger UI**: `http://localhost:8080/swagger-ui.html` (spec thô ở `/v3/api-docs`) — gọi thử từng case Kafka/Redis/Combo ngay trên trình duyệt, không cần `requests.http`.
 
 ## Kafka
 
