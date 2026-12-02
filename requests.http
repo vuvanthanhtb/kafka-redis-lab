@@ -1,0 +1,131 @@
+### Nhật ký consumer (đổi channel: kafka.k08, redis.r14, combo ...)
+GET http://localhost:8080/api/logs?channel=kafka&limit=50
+
+### ───────── KAFKA ─────────
+POST http://localhost:8080/api/kafka/k01/basic?message=xin-chao
+###
+POST http://localhost:8080/api/kafka/k02/orders?customers=4&perCustomer=5
+###
+GET http://localhost:8080/api/kafka/k02/stats
+###
+POST http://localhost:8080/api/kafka/k03/send?mode=async&message=hello
+###
+POST http://localhost:8080/api/kafka/k04/headers?tenant=acme
+###
+POST http://localhost:8080/api/kafka/k05/broadcast?count=9
+###
+POST http://localhost:8080/api/kafka/k06/batch?count=300
+###
+POST http://localhost:8080/api/kafka/k07/manual-ack?message=nack-me
+###
+POST http://localhost:8080/api/kafka/k08/retry?message=fail-1
+###
+POST http://localhost:8080/api/kafka/k08/retry?message=flaky-1
+###
+POST http://localhost:8080/api/kafka/k08/retry?message=invalid-1
+###
+POST http://localhost:8080/api/kafka/k08/poison-pill
+###
+POST http://localhost:8080/api/kafka/k09/payments?failTimes=2
+###
+POST http://localhost:8080/api/kafka/k09/payments?failTimes=9
+###
+POST http://localhost:8080/api/kafka/k10/tx?fail=true
+###
+POST http://localhost:8080/api/kafka/k10/eos?text=boom
+###
+GET http://localhost:8080/api/kafka/k11/quote?symbol=FPT&quantity=10
+###
+POST http://localhost:8080/api/kafka/k12/filter
+###
+POST http://localhost:8080/api/kafka/k13/notifications
+###
+POST http://localhost:8080/api/kafka/k14/send?count=5
+###
+POST http://localhost:8080/api/kafka/k14/replay?from=beginning
+###
+POST http://localhost:8080/api/kafka/k15/text?text=kafka%20streams%20kafka
+###
+GET http://localhost:8080/api/kafka/k15/counts
+###
+GET http://localhost:8080/api/kafka/k16/topics
+###
+GET http://localhost:8080/api/kafka/k16/groups/lab-orders/lag
+###
+PUT http://localhost:8080/api/kafka/k17/compacted/user-1?value=v1
+###
+DELETE http://localhost:8080/api/kafka/k17/compacted/user-1
+###
+GET http://localhost:8080/api/kafka/k17/compacted/raw
+###
+POST http://localhost:8080/api/kafka/containers/k18-partition0/start
+###
+GET http://localhost:8080/api/kafka/containers
+
+### ───────── REDIS ─────────
+POST http://localhost:8080/api/redis/r01/strings
+###
+POST http://localhost:8080/api/redis/r02/hash
+###
+POST http://localhost:8080/api/redis/r03/list
+###
+POST http://localhost:8080/api/redis/r04/set
+###
+POST http://localhost:8080/api/redis/r05/leaderboard/an?points=50
+###
+GET http://localhost:8080/api/redis/r05/leaderboard?top=10
+###
+POST http://localhost:8080/api/redis/r06/hyperloglog?unique=20000
+###
+POST http://localhost:8080/api/redis/r07/bitmap
+###
+GET http://localhost:8080/api/redis/r08/geo/nearby?lon=105.8522&lat=21.0287&km=2
+###
+GET http://localhost:8080/api/redis/r09/products/1
+###
+PUT http://localhost:8080/api/redis/r09/products/1/price?price=99000
+###
+GET http://localhost:8080/api/redis/r10/cache-aside/404
+###
+POST http://localhost:8080/api/redis/r11/lock/counter?workers=50&useLock=false
+###
+POST http://localhost:8080/api/redis/r11/lock/counter?workers=50&useLock=true
+###
+POST http://localhost:8080/api/redis/r11/lock/safety
+###
+GET http://localhost:8080/api/redis/r12/rate-limit/sliding/user-1?limit=5&windowSeconds=10
+###
+POST http://localhost:8080/api/redis/r12/rate-limit/bucket/burst?requests=12&gapMs=300
+###
+POST http://localhost:8080/api/redis/r13/publish?channel=lab:news:sport&message=goal
+###
+POST http://localhost:8080/api/redis/r14/stream?orderId=o2&note=fail
+###
+GET http://localhost:8080/api/redis/r14/stream
+###
+POST http://localhost:8080/api/redis/r14/stream/claim?minIdleMs=1000
+###
+POST http://localhost:8080/api/redis/r15/transaction?conflict=true
+###
+POST http://localhost:8080/api/redis/r16/pipeline?ops=5000
+###
+POST http://localhost:8080/api/redis/r17/flash-sale?stock=10&requests=100&atomic=false
+###
+POST http://localhost:8080/api/redis/r18/expire?seconds=3
+###
+POST http://localhost:8080/api/redis/r19/sessions?userId=u1&device=iphone
+###
+GET http://localhost:8080/api/redis/r19/sessions?userId=u1
+###
+GET http://localhost:8080/api/redis/r20/keys?pattern=lab:*
+
+### ───────── KAFKA + REDIS ─────────
+POST http://localhost:8080/api/combo/c01/events?times=3
+###
+GET http://localhost:8080/api/combo/c01/balances
+###
+PUT http://localhost:8080/api/combo/c02/products/3/price?price=12345
+###
+POST http://localhost:8080/api/combo/c03/pageviews?count=1000
+###
+GET http://localhost:8080/api/combo/c03/trending

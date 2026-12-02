@@ -1,0 +1,65 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: kafka-redis-lab
+  threads:
+    virtual:
+      enabled: true
+
+  # ───────────────────────────── KAFKA ─────────────────────────────
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP:localhost:9092}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      # JSON (Jackson 3) + header __TypeId__ để consumer biết kiểu đích
+      value-serializer: org.springframework.kafka.support.serializer.JacksonJsonSerializer
+      acks: all                      # chờ mọi replica ISR xác nhận
+      properties:
+        enable.idempotence: true     # producer idempotent: không ghi trùng khi retry
+        linger.ms: 5                 # gom batch nhỏ
+        delivery.timeout.ms: 60000     # phải ≥ linger.ms + request.timeout.ms (30s)
+    consumer:
+      group-id: lab-default
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      # ErrorHandlingDeserializer bọc JSON deserializer: message hỏng (poison pill)
+      # không làm consumer kẹt vô hạn mà được chuyển cho error handler -> DLT
+      value-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+      properties:
+        spring.deserializer.value.delegate.class: org.springframework.kafka.support.serializer.JacksonJsonDeserializer
+        spring.json.trusted.packages: "com.lab.kafkaredis.*,java.lang,java.util"
+    listener:
+      missing-topics-fatal: false
+      observation-enabled: false
+    streams:
+      application-id: kafka-redis-lab-streams
+      state-dir: ${user.dir}/.kafka-streams
+      properties:
+        commit.interval.ms: 500
+        statestore.cache.max.bytes: 0   # đẩy kết quả ngay, dễ quan sát
+
+  # ───────────────────────────── REDIS ─────────────────────────────
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6380}   # Redis của docker-compose
+      timeout: 5s
+      lettuce:
+        pool:
+          enabled: false
+  cache:
+    type: redis
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,caches
+
+logging:
+  level:
+    com.lab.kafkaredis: INFO
+    org.apache.kafka: WARN
+    org.springframework.kafka.retrytopic: WARN
